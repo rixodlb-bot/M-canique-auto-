@@ -1,0 +1,108 @@
+/* ===== THÈME DE NOËL ===== */
+
+/* Fond hivernal + texte lisible par défaut */
+body {
+  background: linear-gradient(180deg, #0f2e1f 0%, #163f2b 45%, #1e293b 100%) !important;
+  background-attachment: fixed !important;
+  color: #f8fafc !important;
+  padding-top: 95px !important;
+}
+
+/* Force un fond clair et un texte sombre sur les blocs de contenu de index / tarifs / infos */
+body > :not(div[style*="position: fixed"]):not(details):not(script):not(style),
+.card,
+.contenu,
+section,
+article,
+main {
+  background-color: #ffffff !important;
+  color: #111827 !important;
+  border-radius: 10px;
+}
+
+/* Bordure rouge festive sur les blocs principaux */
+.card,
+.contenu,
+section,
+article,
+main {
+  border-top: 4px solid #b91c1c !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25) !important;
+  padding: 18px !important;
+  margin-bottom: 16px !important;
+}
+
+/* Garde la lisibilité de tous les textes à l'intérieur des blocs */
+.card *,
+.contenu *,
+section *,
+article *,
+main *,
+body > :not(div[style*="position: fixed"]):not(details):not(script):not(style) * {
+  color: inherit;
+}
+
+/* Titres et prix en rouge Noël */
+h1, h2, h3, .prix {
+  color: #b91c1c !important;
+}
+
+/* Bandeau festif tout en haut */
+body::before {
+  content: "🎄 Joyeuses fêtes de fin d'année ! 🎄";
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9998;
+  background: #b91c1c;
+  color: #ffffff;
+  text-align: center;
+  font-family: sans-serif;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 6px 10px;
+  letter-spacing: 0.4px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+/* Neige douce au-dessus du fond mais sous le texte/menu */
+body::after {
+  content: "❄   ❅   ❆   ❄   ❅   ❆   ❄   ❅   ❆";
+  position: fixed;
+  top: -10%;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  z-index: 1;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 20px;
+  letter-spacing: 45px;
+  text-align: center;
+  white-space: nowrap;
+  animation: neige 12s linear infinite;
+}
+
+/* Assure que le badge Bêta et le menu restent tout en haut */
+div[style*="position: fixed"],
+details[style*="position: fixed"] {
+  z-index: 9999 !important;
+}
+
+@keyframes neige {
+  0% {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}
