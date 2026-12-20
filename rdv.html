@@ -4,7 +4,6 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Prendre RDV — Mécanique automobile</title>
-    <script async src="https://tally.so/widgets/embed.js"></script>
     <style>
       body {
         margin: 0;
@@ -44,8 +43,33 @@
       }
       iframe {
         width: 100%;
+        height: 900px;
         border: 0;
         display: block;
+        border-radius: 10px;
+        background: #ffffff;
       }
     </style>
-  </head
+  </head>
+  <body>
+    <div class="top">
+      <div>
+        <h1 style="margin: 0; font-size: 1.5rem;">Demande de rendez-vous</h1>
+        <p style="margin: 0.25rem 0 0; color: #94a3b8; font-size: 0.95rem;">
+          Charleroi et environs — aucune coordonnée personnelle affichée.
+        </p>
+      </div>
+      <a href="index.html" class="btn-retour">← Retour à l'accueil</a>
+    </div>
+
+    <main class="box">
+      <div class="cadre-form">
+        <iframe
+          src="https://tally.so/embed/J1R7qd?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
+          loading="eager"
+          title="Demande de rendez-vous">
+        </iframe>
+      </div>
+    </main>
+  </body>
+</html>
