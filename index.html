@@ -104,6 +104,61 @@
   </head>
   <body>
     
+    <!-- debut chronos promos-->
+    <div id="promo-mini-chrono" style="max-width:560px;margin:14px auto;padding:10px 14px;border-radius:12px;background:#181c24;border:1px solid #2f3b52;color:#f3f5f8;font-family:system-ui,-apple-system,sans-serif;font-size:0.9rem;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+  <span>Promos jusqu'au <strong id="promo-date-fin">31/12/2026 à 23h59</strong></span>
+  <strong id="promo-temps-restant" style="color:#4ade80;">--j --h --m --s</strong>
+</div>
+
+<script>
+(function () {
+  var FIN_PROMO = "2026-12-31T23:59:59+01:00";
+  var elTemps = document.getElementById("promo-temps-restant");
+  var elDate = document.getElementById("promo-date-fin");
+  var cible = Date.parse(FIN_PROMO);
+
+  if (elDate && !isNaN(cible)) {
+    elDate.textContent = new Date(cible).toLocaleString("fr-BE", {
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+  }
+
+  function maj() {
+    if (!elTemps) return;
+    var diff = cible - Date.now();
+    if (isNaN(cible)) {
+      elTemps.textContent = "Date invalide";
+      return;
+    }
+    if (diff <= 0) {
+      elTemps.textContent = "Terminé";
+      return;
+    }
+    var s = Math.floor(diff / 1000);
+    var j = Math.floor(s / 86400);
+    var h = Math.floor((s % 86400) / 3600);
+    var m = Math.floor((s % 3600) / 60);
+    var sec = s % 60;
+    elTemps.textContent =
+      j + "j " +
+      String(h).padStart(2, "0") + "h " +
+      String(m).padStart(2, "0") + "m " +
+      String(sec).padStart(2, "0") + "s";
+  }
+
+  maj();
+  setInterval(maj, 1000);
+})();
+</script>
+    
+    <!--fin chrono promo-->
+    
+    
+    
    <details style="position: fixed; top: 10px; right: 10px; z-index: 9999; font-family: sans-serif;">
   <summary style="list-style: none; cursor: pointer; background-color: #111827; color: #ffffff; font-size: 13px; font-weight: bold; padding: 7px 14px; border-radius: 6px; box-shadow: 0 2px 5px rgba(0,0,0,0.25);">
     ☰ Menu
