@@ -39,24 +39,37 @@
     .tally-wrap {
       border-radius: 12px;
       overflow: hidden;
-      background: #101319;
+      background: #ffffff;
       border: 1px solid #2a3140;
-      min-height: 420px;
     }
     .tally-wrap iframe {
       width: 100%;
-      min-height: 520px;
+      height: 560px;
       border: 0;
       display: block;
     }
-    .back-link {
-      display: inline-block;
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
       margin-top: 16px;
+    }
+    .back-link {
       color: #cbd5e1;
       text-decoration: none;
       font-size: 0.9rem;
     }
-    .back-link:hover { color: #ffffff; }
+    .fallback-btn {
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: #e11d48;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
   </style>
 </head>
 <body>
@@ -78,11 +91,49 @@
     <h1>Confirmer votre récompense</h1>
     <p>Renseignez vos coordonnées pour qu'on puisse appliquer votre code promo.</p>
 
-    <div id="recap" class="recap">Chargement du code...</div>
+    <div id="recap" class="recap">Aucun code transmis.</div>
 
     <div class="tally-wrap">
       <iframe
         id="tally-frame"
-        data-tally-src="https://tally.so/embed/q5PAlk?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
-        loading="lazy"
-        title="Formulaire de confirmation de
+        src="https://tally.so/embed/q5PAlk?alignLeft=1&hideTitle=1"
+        title="Formulaire de confirmation de code promo"
+      ></iframe>
+    </div>
+
+    <div class="actions">
+      <a class="back-link" href="promo.html">← Retour aux codes promo</a>
+      <a id="direct-tally" class="fallback-btn" href="https://tally.so/r/q5PAlk" target="_blank" rel="noopener">
+        Ouvrir le formulaire en plein écran
+      </a>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var code = (params.get("code") || "").trim().toUpperCase();
+      var gain = (params.get("gain") || "").trim();
+
+      var recap = document.getElementById("recap");
+      if (code) {
+        recap.innerHTML = "Code activé : <strong>" + code + "</strong><br>Récompense : <strong>" + (gain || "remise") + "</strong>";
+      }
+
+      var query = new URLSearchParams({ alignLeft: "1", hideTitle: "1" });
+      if (code) query.set("code", code);
+      if (gain) query.set("gain", gain);
+
+      var frame = document.getElementById("tally-frame");
+      frame.src = "https://tally.so/embed/q5PAlk?" + query.toString();
+
+      var direct = document.getElementById("direct-tally");
+      var directQuery = new URLSearchParams();
+      if (code) directQuery.set("code", code);
+      if (gain) directQuery.set("gain", gain);
+      var qs = directQuery.toString();
+      direct.href = qs ? "https://tally.so/r/q5PAlk?" + qs : "https://tally.so/r/q5PAlk";
+    })();
+  </script>
+</body>
+</html>
