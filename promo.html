@@ -110,7 +110,86 @@
     </div>
   </details>
 
-  <main class="card">
+
+
+<!--chrono+date-->
+
+<section id="promo-banner-v2" style="width:100%;max-width:560px;margin:0 auto 16px;padding:14px 16px;border-radius:14px;background:linear-gradient(135deg,rgba(225,29,72,.22),rgba(24,28,36,.95));border:1px solid #e11d48;color:#f3f5f8;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+  <div>
+    <div id="promo-countdown-v2" style="font-weight:700;font-size:.98rem;">Les promos se terminent dans calcul...</div>
+    <div style="font-size:.85rem;color:#cbd5e1;margin-top:2px;">Code : <strong id="promo-code-v2" style="color:#4ade80;">BIENVENUE10</strong></div>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center;">
+    <button id="copy-promo-v2" type="button" style="padding:8px 12px;border-radius:8px;border:1px solid #475569;background:#11161f;color:#fff;font-weight:600;cursor:pointer;font-size:.85rem;">Copier</button>
+    <a id="use-promo-v2" href="promo.html#code=BIENVENUE10" style="padding:8px 12px;border-radius:8px;background:#16a34a;color:#fff;text-decoration:none;font-weight:700;font-size:.85rem;">Utiliser</a>
+  </div>
+</section>
+
+<script>
+(function () {
+  var PROMO_CODE = "BIENVENUE10";
+  // Format ISO avec fuseau explicite (Europe/Bruxelles en hiver = +01:00)
+  var PROMO_END = "2026-12-31T23:59:59+01:00";
+
+  var codeEl = document.getElementById("promo-code-v2");
+  var textEl = document.getElementById("promo-countdown-v2");
+  var copyBtn = document.getElementById("copy-promo-v2");
+  var useLink = document.getElementById("use-promo-v2");
+
+  if (codeEl) codeEl.textContent = PROMO_CODE;
+  if (useLink) useLink.href = "promo.html#code=" + encodeURIComponent(PROMO_CODE);
+
+  // Pré-remplit l'input sur promo.html si présent
+  var input = document.getElementById("code-input");
+  if (input && !input.value && window.location.hash.indexOf("code=") !== -1) {
+    var match = window.location.hash.match(/code=([^&]+)/);
+    if (match) input.value = decodeURIComponent(match[1]).toUpperCase();
+  }
+
+  if (copyBtn) {
+    copyBtn.addEventListener("click", function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(PROMO_CODE).catch(function () {});
+      }
+      copyBtn.textContent = "Copié !";
+      setTimeout(function () { copyBtn.textContent = "Copier"; }, 1800);
+    });
+  }
+
+  var endMs = Date.parse(PROMO_END);
+  function tick() {
+    if (!textEl) return;
+    if (isNaN(endMs)) {
+      textEl.textContent = "Date de fin invalide";
+      return;
+    }
+    var diff = endMs - Date.now();
+    if (diff <= 0) {
+      textEl.textContent = "Les promos sont terminées.";
+      return;
+    }
+    var s = Math.floor(diff / 1000);
+    var j = Math.floor(s / 86400);
+    var h = Math.floor((s % 86400) / 3600);
+    var m = Math.floor((s % 3600) / 60);
+    var sec = s % 60;
+    textEl.textContent =
+      "Les promos se terminent dans " + j + "j " +
+      String(h).padStart(2, "0") + "h " +
+      String(m).padStart(2, "0") + "m " +
+      String(sec).padStart(2, "0") + "s";
+  }
+
+  tick();
+  setInterval(tick, 1000);
+})();
+</script>
+
+
+<!--chrono fin -->
+
+ 
+   <main class="card">
     <h1>Activer un code promo</h1>
     <p>Entrez votre code à usage unique pour vérifier votre remise.</p>
 
