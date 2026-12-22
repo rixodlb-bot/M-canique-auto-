@@ -1,4 +1,4 @@
-<!-- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
@@ -79,23 +79,36 @@
       font-size: 0.85rem;
       color: #cbd5e1;
     }
+    .confirm-btn {
+      display: block;
+      margin-top: 14px;
+      padding: 13px 16px;
+      border-radius: 10px;
+      background: #16a34a;
+      color: #fff;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .confirm-btn:hover { opacity: 0.94; }
   </style>
 </head>
 <body>
-  
+
   <details style="position: fixed; top: 10px; right: 10px; z-index: 9999; font-family: sans-serif;">
-  <summary style="list-style: none; cursor: pointer; background-color: #111827; color: #ffffff; font-size: 13px; font-weight: bold; padding: 7px 14px; border-radius: 6px; box-shadow: 0 2px 5px rgba(0,0,0,0.25);">
-    ☰ Menu
-  </summary>
-  <div style="position: absolute; right: 0; top: 40px; background-color: #ffffff; border: 1px solid #e5e7eb; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); min-width: 170px; overflow: hidden;">
-    <a href="index.html" style="display: block; padding: 12px 16px; color: #111827; text-decoration: none; border-bottom: 1px solid #f3f4f6; font-size: 14px;">Accueil</a>
-    <a href="tarifs.html" style="display: block; padding: 12px 16px; color: #111827; text-decoration: none; border-bottom: 1px solid #f3f4f6; font-size: 14px;">Nos tarifs</a>
-    <a href="infos.html" style="display: block; padding: 12px 16px; color: #111827; text-decoration: none; border-bottom: 1px solid #f3f4f6; font-size: 14px;">Infos & explications</a>
-    <a href="promo.html" style="display: block; padding: 12px 16px; color: #111827; text-decoration: none; border-bottom: 1px solid #f3f4f6; font-size: 14px;">Codes promo</a>
-    <a href="espace-membre.html" style="display: block; padding: 12px 16px; color: #111827; text-decoration: none; font-size: 14px;">Espace membre</a>
-  </div>
-</details>
-  
+    <summary style="list-style: none; cursor: pointer; background-color: #111827; color: #ffffff; font-size: 13px; font-weight: bold; padding: 7px 14px; border-radius: 6px; box-shadow: 0 2px 5px rgba(0,0,0,0.25);">
+      ☰ Menu
+    </summary>
+    <div style="position: absolute; right: 0; top: 40px; background-color: #ffffff; border: 1px solid #e5e7eb; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); min-width: 170px; overflow: hidden;">
+      <a href="index.html" style="display: block; padding: 12px 16px; color: #111827; text-decoration: none; border-bottom: 1px solid #f3f4f6; font-size: 14px;">Accueil</a>
+      <a href="tarifs.html" style="display: block; padding: 12px 16px; color: #111827; text-decoration: none; border-bottom: 1px solid #f3f4f6; font-size: 14px;">Nos tarifs</a>
+      <a href="infos.html" style="display: block; padding: 12px 16px; color: #111827; text-decoration: none; border-bottom: 1px solid #f3f4f6; font-size: 14px;">Infos & explications</a>
+      <a href="promo.html" style="display: block; padding: 12px 16px; color: #111827; text-decoration: none; border-bottom: 1px solid #f3f4f6; font-size: 14px;">Codes promo</a>
+      <a href="espace-membre.html" style="display: block; padding: 12px 16px; color: #111827; text-decoration: none; font-size: 14px;">Espace membre</a>
+    </div>
+  </details>
+
   <main class="card">
     <h1>Activer un code promo</h1>
     <p>Entrez votre code à usage unique pour vérifier votre remise.</p>
@@ -112,6 +125,10 @@
       <div id="reward-text" class="fiche-gain"></div>
       <div id="reward-code" class="fiche-code"></div>
     </section>
+
+    <a id="confirm-btn" class="confirm-btn" href="confirmation.html" hidden>
+      Confirmer le code maintenant
+    </a>
   </main>
 
   <script type="module">
@@ -142,6 +159,7 @@
     const rewardCard = document.getElementById("reward-card");
     const rewardText = document.getElementById("reward-text");
     const rewardCode = document.getElementById("reward-code");
+    const confirmBtn = document.getElementById("confirm-btn");
 
     function showMessage(type, text) {
       result.className = `msg ${type}`;
@@ -152,12 +170,18 @@
       rewardCard.hidden = true;
       rewardText.textContent = "";
       rewardCode.textContent = "";
+      confirmBtn.hidden = true;
+      confirmBtn.href = "confirmation.html";
     }
 
     function showRewardCard(code, label) {
       rewardText.textContent = `Vous avez gagné ${label}`;
       rewardCode.textContent = `Code activé : ${code} (à usage unique)`;
       rewardCard.hidden = false;
+
+      const params = new URLSearchParams({ code, gain: label });
+      confirmBtn.href = `confirmation.html?${params.toString()}`;
+      confirmBtn.hidden = false;
     }
 
     form.addEventListener("submit", async (e) => {
@@ -209,7 +233,7 @@
 </body>
 </html>
 
--->
+<!--
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -325,3 +349,4 @@
   </main>
 </body>
 </html>
+-->
