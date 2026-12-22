@@ -55,6 +55,30 @@
     }
     .msg.ok { display: block; background: rgba(22, 163, 74, 0.16); border: 1px solid #16a34a; }
     .msg.err { display: block; background: rgba(220, 38, 38, 0.16); border: 1px solid #dc2626; }
+    .fiche {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 12px;
+      background: #11161f;
+      border: 1px solid #2f3b52;
+    }
+    .fiche-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #9aa3b2;
+      margin-bottom: 6px;
+    }
+    .fiche-gain {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #4ade80;
+      margin-bottom: 4px;
+    }
+    .fiche-code {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
   </style>
 </head>
 <body>
@@ -68,6 +92,12 @@
     </form>
 
     <div id="result" class="msg" role="status" aria-live="polite"></div>
+
+    <section id="reward-card" class="fiche" hidden aria-live="polite">
+      <div class="fiche-label">Votre récompense</div>
+      <div id="reward-text" class="fiche-gain"></div>
+      <div id="reward-code" class="fiche-code"></div>
+    </section>
   </main>
 
   <script type="module">
@@ -95,10 +125,25 @@
     const input = document.getElementById("code-input");
     const btn = document.getElementById("submit-btn");
     const result = document.getElementById("result");
+    const rewardCard = document.getElementById("reward-card");
+    const rewardText = document.getElementById("reward-text");
+    const rewardCode = document.getElementById("reward-code");
 
     function showMessage(type, text) {
       result.className = `msg ${type}`;
       result.textContent = text;
+    }
+
+    function hideRewardCard() {
+      rewardCard.hidden = true;
+      rewardText.textContent = "";
+      rewardCode.textContent = "";
+    }
+
+    function showRewardCard(code, label) {
+      rewardText.textContent = `Vous avez gagné ${label}`;
+      rewardCode.textContent = `Code activé : ${code} (à usage unique)`;
+      rewardCard.hidden = false;
     }
 
     form.addEventListener("submit", async (e) => {
@@ -107,6 +152,7 @@
       if (!code) return;
 
       btn.disabled = true;
+      hideRewardCard();
       showMessage("ok", "Vérification en cours...");
 
       const ref = doc(db, "code_promo", code);
@@ -120,7 +166,9 @@
           const dejaUtilise = Boolean(data.utilise ?? data.Utilise);
           if (dejaUtilise) throw new Error("ALREADY_USED");
 
-          const label = data.remise ?? data.Remise ?? "Remise appliquée";
+          const rawLabel = data.remise ?? data.Remise ?? data.gain ?? data.reward ?? "";
+          const label = String(rawLabel).trim() || "une remise";
+
           if ("utilise" in data) {
             tx.update(ref, { utilise: true });
           } else {
@@ -129,7 +177,8 @@
           return label;
         });
 
-        showMessage("ok", `Code validé : ${remise}. Il est maintenant marqué comme utilisé.`);
+        showMessage("ok", `Code validé : vous avez gagné ${remise}. Il est maintenant marqué comme utilisé.`);
+        showRewardCard(code, remise);
       } catch (err) {
         if (err.message === "NOT_FOUND") {
           showMessage("err", "Ce code promo n'existe pas.");
