@@ -92,7 +92,6 @@
       font-size: 0.95rem;
     }
     .confirm-btn:hover { opacity: 0.94; }
-    /* 👇 C'est cette ligne qui empêche display: block d'écraser hidden */
     .confirm-btn[hidden] { display: none; }
   </style>
 </head>
@@ -151,9 +150,6 @@
       measurementId: "G-7XPHTSFHS2"
     };
 
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
-
     const form = document.getElementById("promo-form");
     const input = document.getElementById("code-input");
     const btn = document.getElementById("submit-btn");
@@ -178,8 +174,76 @@
 
     function showRewardCard(code, label) {
       rewardText.textContent = `Vous avez gagné ${label}`;
-      rewardCode.textContent = `Code activé : ${code} (à usage unique)`; rewardCard.hidden = false;  const params = new URLSearchParams({ code, gain: label }); confirmBtn.href = `confirmation.html?${params.toString
-      
+      rewardCode.textContent = `Code activé : ${code} (à usage unique)`;
+      rewardCard.hidden = false;
+
+      const params = new URLSearchParams({ code, gain: label });
+      confirmBtn.href = `confirmation.html?${params.toString()}`;
+      confirmBtn.hidden = false;
+    }
+
+    let db;
+    try {
+      const app = initializeApp(firebaseConfig);
+      db = getFirestore(app);
+    } catch (e) {
+      showMessage("err", `Erreur init Firebase : ${e?.message || e}`);
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!db) {
+        showMessage("err", "Firebase n'est pas initialisé.");
+        return;
+      }
+
+      const code = input.value.trim().toUpperCase();
+      if (!code) return;
+
+      btn.disabled = true;
+      hideRewardCard();
+      showMessage("ok", "Vérification en cours...");
+
+      const ref = doc(db, "code_promo", code);
+
+      try {
+        const remise = await runTransaction(db, async (tx) => {
+          const snap = await tx.get(ref);
+          if (!snap.exists()) throw new Error("NOT_FOUND");
+
+          const data = snap.data() || {};
+          const dejaUtilise = Boolean(data.utilise ?? data.Utilise);
+          if (dejaUtilise) throw new Error("ALREADY_USED");
+
+          const rawLabel = data.remise ?? data.Remise ?? data.gain ?? data.reward ?? "";
+          const label = String(rawLabel).trim() || "une remise";
+
+          if ("utilise" in data) {
+            tx.update(ref, { utilise: true });
+          } else {
+            tx.update(ref, { Utilise: true });
+          }
+          return label;
+        });
+
+        showMessage("ok", `Code validé : vous avez gagné ${remise}. Il est maintenant marqué comme utilisé.`);
+        showRewardCard(code, remise);
+      } catch (err) {
+        const msg = err?.message || "";
+        if (msg === "NOT_FOUND") {
+          showMessage("err", "Ce code promo n'existe pas.");
+        } else if (msg === "ALREADY_USED") {
+          showMessage("err", "Ce code promo a déjà été utilisé.");
+        } else {
+          showMessage("err", `Erreur Firebase : ${err?.code || msg || "inconnue"}`);
+        }
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
       
       
       
