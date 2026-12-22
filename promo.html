@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
@@ -82,6 +82,20 @@
   </style>
 </head>
 <body>
+  
+  <details style="position: fixed; top: 10px; right: 10px; z-index: 9999; font-family: sans-serif;">
+  <summary style="list-style: none; cursor: pointer; background-color: #111827; color: #ffffff; font-size: 13px; font-weight: bold; padding: 7px 14px; border-radius: 6px; box-shadow: 0 2px 5px rgba(0,0,0,0.25);">
+    ☰ Menu
+  </summary>
+  <div style="position: absolute; right: 0; top: 40px; background-color: #ffffff; border: 1px solid #e5e7eb; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); min-width: 170px; overflow: hidden;">
+    <a href="index.html" style="display: block; padding: 12px 16px; color: #111827; text-decoration: none; border-bottom: 1px solid #f3f4f6; font-size: 14px;">Accueil</a>
+    <a href="tarifs.html" style="display: block; padding: 12px 16px; color: #111827; text-decoration: none; border-bottom: 1px solid #f3f4f6; font-size: 14px;">Nos tarifs</a>
+    <a href="infos.html" style="display: block; padding: 12px 16px; color: #111827; text-decoration: none; border-bottom: 1px solid #f3f4f6; font-size: 14px;">Infos & explications</a>
+    <a href="promo.html" style="display: block; padding: 12px 16px; color: #111827; text-decoration: none; border-bottom: 1px solid #f3f4f6; font-size: 14px;">Codes promo</a>
+    <a href="espace-membre.html" style="display: block; padding: 12px 16px; color: #111827; text-decoration: none; font-size: 14px;">Espace membre</a>
+  </div>
+</details>
+  
   <main class="card">
     <h1>Activer un code promo</h1>
     <p>Entrez votre code à usage unique pour vérifier votre remise.</p>
@@ -192,5 +206,122 @@
       }
     });
   </script>
+</body>
+</html>
+
+-->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Code promo — Promos sur meca</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f1115;
+      color: #f3f5f8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: #181c24;
+      border: 1px solid #2d3546;
+      border-radius: 18px;
+      padding: 24px;
+      box-sizing: border-box;
+    }
+    .badge {
+      display: inline-block;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: #2a141d;
+      border: 1px solid #e11d48;
+      color: #fda4af;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    h1 { margin: 0 0 8px; font-size: 22px; }
+    .lead { margin: 0 0 16px; color: #cbd5e1; font-size: 15px; line-height: 1.5; }
+    .notice {
+      padding: 13px 14px;
+      border-radius: 12px;
+      background: #2a141d;
+      border: 1px solid #e11d48;
+      color: #fecdd3;
+      font-size: 14px;
+      line-height: 1.45;
+      margin-bottom: 16px;
+    }
+    .status {
+      background: #101319;
+      border: 1px solid #262e3d;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      font-size: 14px;
+    }
+    .status div {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 4px 0;
+    }
+    .status span:first-child { color: #9aa3b2; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      text-decoration: none;
+      padding: 11px 16px;
+      border-radius: 10px;
+      background: #101319;
+      color: #f3f5f8;
+      border: 1px solid #2d3546;
+      font-weight: 600;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <details style="position: fixed; top: 10px; right: 10px; z-index: 9999; font-family: sans-serif;">
+    <summary style="list-style: none; cursor: pointer; background-color: #111827; color: #ffffff; font-size: 13px; font-weight: bold; padding: 7px 14px; border-radius: 6px;">
+      ☰ Menu
+    </summary>
+    <div style="position: absolute; right: 0; top: 40px; background-color: #ffffff; border: 1px solid #e5e7eb; border-radius: 8px; min-width: 170px; overflow: hidden;">
+      <a href="index.html" style="display: block; padding: 12px 16px; color: #111827; text-decoration: none; border-bottom: 1px solid #f3f4f6; font-size: 14px;">Accueil</a>
+      <a href="tarifs.html" style="display: block; padding: 12px 16px; color: #111827; text-decoration: none; border-bottom: 1px solid #f3f4f6; font-size: 14px;">Nos tarifs</a>
+      <a href="infos.html" style="display: block; padding: 12px 16px; color: #111827; text-decoration: none; border-bottom: 1px solid #f3f4f6; font-size: 14px;">Infos & explications</a>
+      <a href="promo.html" style="display: block; padding: 12px 16px; color: #e11d48; font-weight: 700; text-decoration: none; border-bottom: 1px solid #f3f4f6; font-size: 14px;">Codes promo</a>
+      <a href="espace-membre.html" style="display: block; padding: 12px 16px; color: #111827; text-decoration: none; font-size: 14px;">Espace membre</a>
+    </div>
+  </details>
+
+  <main class="card">
+    <div class="badge">En attente d'activation</div>
+    <h1>Codes promo en pause</h1>
+    <p class="lead">Cette page changera automatiquement dès qu'une nouvelle opération sera lancée.</p>
+
+    <div class="notice" role="status" aria-live="polite">
+      ⛔ Désolé, pour l'instant l'interface est désactivée : il n'y a pas de promotion pour le moment.
+    </div>
+
+    <div class="status">
+      <div><span>Statut</span><strong>Aucune campagne en cours</strong></div>
+      <div><span>Récompenses</span><strong>Bientôt disponibles</strong></div>
+    </div>
+
+    <div class="actions">
+      <a class="btn" href="index.html">Retour à l'accueil</a>
+      <a class="btn" href="tarifs.html">Voir les tarifs</a>
+    </div>
+  </main>
 </body>
 </html>
