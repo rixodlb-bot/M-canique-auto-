@@ -109,7 +109,7 @@
       btn.disabled = true;
       showMessage("ok", "Vérification en cours...");
 
-      const ref = doc(db, "codes_promo", code);
+      const ref = doc(db, "code_promo", code);
 
       try {
         const remise = await runTransaction(db, async (tx) => {
