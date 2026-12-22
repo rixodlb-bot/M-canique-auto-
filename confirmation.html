@@ -81,37 +81,8 @@
     <div id="recap" class="recap">Chargement du code...</div>
 
     <div class="tally-wrap">
-      <!-- Remplace TON_FORM_ID par l'ID de ton formulaire Tally (ex: wQ9kLm) -->
       <iframe
         id="tally-frame"
-        data-tally-src="https://tally.so/r/q5PAlkalignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
+        data-tally-src="https://tally.so/embed/q5PAlk?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
         loading="lazy"
-        title="Formulaire de confirmation de code promo"
-      ></iframe>
-    </div>
-
-    <a class="back-link" href="promo.html">← Retour aux codes promo</a>
-  </main>
-
-  <script>
-    const params = new URLSearchParams(location.search);
-    const code = (params.get("code") || "").trim().toUpperCase();
-    const gain = (params.get("gain") || "").trim();
-
-    const recap = document.getElementById("recap");
-    const frame = document.getElementById("tally-frame");
-
-    recap.innerHTML = code
-      ? `Code activé : <strong>${code}</strong><br>Récompense : <strong>${gain || "remise"}</strong>`
-      : "Aucun code transmis depuis la page promo.";
-
-    // Ajoute code et gain en paramètres cachés pour Tally (Hidden fields)
-    const baseSrc = frame.getAttribute("data-tally-src");
-    const url = new URL(baseSrc);
-    if (code) url.searchParams.set("code", code);
-    if (gain) url.searchParams.set("gain", gain);
-    frame.src = url.toString();
-  </script>
-  <script async src="https://tally.so/widgets/embed.js"></script>
-</body>
-</html>
+        title="Formulaire de confirmation de
